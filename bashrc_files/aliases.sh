@@ -1,23 +1,24 @@
 #!/bin/bash
 
 # shellcheck disable=SC2016
-_alias cp             'cp'        '-i'
-_alias free           'free'      '-h'
-_alias grep           'grep'      '--colour="auto" --group-separator="===================================" '
-_alias info           'info'      '--vi-keys'
-_alias ls             'ls'        '--color="auto"'
-_alias mv             'mv'        '-i'
-_alias pacman         'pacman'    '--color="auto"'
-_alias snv            'sudoedit'
-_alias systemctl      'systemctl' '--no-pager'
-_alias yay            'yay'       '--color="auto"'
-_alias rm             'rm'        '-i'
-_alias f              'fd'
-_alias fu             'fd'        '-u'
-_alias f-dir          'fd'        '-td'
+_alias cp             cp        '-i'
+_alias free           free      '-h'
+_alias grep           grep      '--colour="auto"' '--group-separator="===================================" '
+_alias ls             ls        '--color="auto"'
+_alias mv             mv        '-i'
+_alias pacman         pacman    '--color="auto"'
+_alias snv            sudoedit
+_alias systemctl      systemctl '--no-pager'
+_alias yay            yay       '--color="auto"'
+_alias rm             rm        '-i'
+_alias f              fd
+_alias fu             fd        '-u'
+_alias f-dir          fd        '-u' '-td'
+# _alias info           info      '--vi-keys'
 
-_alias column_color   'column' \
-  '--table'                                   \
+_alias column_color column \
+  '--color=always'  \
+  '--table'         \
   '-C "color=blue,headercolor=reverse"'       \
   '-C "color=green,headercolor=reverse"'      \
   '-C "color=yellow,headercolor=reverse"'     \
@@ -25,14 +26,13 @@ _alias column_color   'column' \
   '-C "color=lightcyan,headercolor=reverse"'  \
   '-C "color=gray,headercolor=reverse"'
 alias sudo='sudo -v; sudo '
-alias D='\df -h | grep -Po "^[ ]*[/]dev[/].*" | column_color'
+alias C='myfzf'
+alias D='\df -h | grep -Po "^[ ]*[/]dev[/].*" | column_color | tail -n +2'
 alias H='show_help'
 alias b='cd "${BIN}"'
-alias c='myfzf'
-alias d='\df -h | column_color'
+alias d='\df -h | column_color | tail -n +2'
 alias h='cd "${HOME}"'
 alias l='cd_from_lf' # my lf, so it cd's shell after exiting lf
-alias ee='eza -l --icon=never'
 _alias B              bat
 _alias F              readlink  '-f'
 _alias G              grep      '-Pi'
@@ -41,6 +41,8 @@ _alias S              systemctl '--no-pager'
 _alias U              systemctl '--user' '--no-pager'
 _alias V              viu       # view fitted image in terminal
 _alias Y              yay       '--color="auto"'
+_alias c              pushd
+_alias c-             popd
 _alias i              exiftool
 _alias n              nvim      '+":Telescope oldfiles"'
 _alias p              ps        'ax | grep -Pi'
@@ -49,10 +51,10 @@ _alias s              sad       '--pager never'
 _alias t              trash-put
 _alias v              kitty     'icat' # view image in terminal
 _alias y              rlwrap    'sbcl'
+_alias ee             eza       '-l' '--icons=never'
 _alias gl             glow
 _alias gse            plocate   '-i'  '--database="/var/lib/plocate/plocate.db" --regex'
 _alias ii             icl # very cool lisp repl for terminal or use viu
-_alias key            showkey   ' -k'
 _alias ll             lsd       '-l'  '--group-directories-first' '--icon="never"' '-rt' '--permission="octal"' #  --date=+" [ %_H:%M:%S | %a | %D ]" --blocks="permission,user,date,name"'
 _alias ll-a           lsd       '-la' '--group-directories-first' '--icon="never"' '-rt' '--permission="octal"' '--date=+" [ %_H:%M:%S | %a | %D ]"' '--blocks="permission,user,date,name"'
 _alias ll-g           g         '-la' '--time-style=+"%-2m  %-2d | %Y"' '--dir-first' '--table' '--table-style=unicode'
@@ -159,4 +161,5 @@ alias vids='         cd "${VIDEOS}"'
 alias ysb='          source "${HOME}/.bashrc"' # reload config
 alias get_local_date_format='locale -k d_fmt'
 # alias py_heredoc='  python <<EOF'
+# _alias key            showkey   ' -k'
 

@@ -44,12 +44,16 @@ $if mode=vi
     "\C-l":      clear-screen
     "\C-n":      next-history
     "\C-p":      previous-history
-    "\e\C-w":    forward-word
 
     "\C-x\C-x":  re-read-init-file
     "\e[103;6u": '\eddicd ..\015' # <C-S-g> go back dir ("\e[103;6u" is Ctrl-Shift-g
-    "\e[119;6u": backward-word    # <C-S-w>
+    "\e[102;6u": forward-word     # <C-S-f>
+    "\e[98;6u":  backward-word    # <C-S-b>
     "\e[107;6u": kill-line        # <C-S-k>
+
+    # "\e\C-w":    forward-word
+    # "\e[119;6u": backward-word    # <C-S-w>
+
     # ??-- why did i put this here --??
     #   Can't bind since special
     #   "\C-w": forward-word
