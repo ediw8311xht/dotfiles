@@ -1,4 +1,4 @@
-disable=SC1091,SC2155
+disable=SC1090,SC1091,SC2155
 # SC1091 Not following (source)
 # SC2155 declare and assign seperately
 

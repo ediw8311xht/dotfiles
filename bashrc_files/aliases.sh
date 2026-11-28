@@ -76,17 +76,28 @@ _alias desk           cd        '"${DESKTOP}"'
 _alias docs           cd        '"${DOCUMENTS}"'
 _alias down           cd        '"${DOWNLOADS}"'
 ## pacman
-_alias pac_tree       pactree   '--color' # pacman dependencies
-_alias pacdep         pacman    '-T'      # dependencies
-_alias pacf           pacman    '-Fl'     #
-_alias pacfrom        pacman    '-Qo'     # what package is a file from
-_alias paci           pacman    '-Si'     # package info
-_alias pacil          pacman    '-Qi'     # local package info
-_alias paclocal       pacman    '-Qm'     #
-_alias pacneed        pacman    '-Qet'    #
-_alias pacprog        pacman    '-F'      #
-_alias pacse          pacman    '-Ss'     # search
-_alias pacsel         pacman    '-Qs'     # search local
+_alias pac-tree       pactree   '--color' # pacman dependencies
+_alias pac-dep         pacman    '-T'      # dependencies
+_alias pac-f           pacman    '-Fl'     #
+_alias pac-from        pacman    '-Qo'     # what package is a file from
+_alias pac-i           pacman    '-Si'     # package info
+_alias pac-il          pacman    '-Qi'     # local package info
+_alias pac-local       pacman    '-Qm'     #
+_alias pac-need        pacman    '-Qet'    #
+_alias pac-prog        pacman    '-F'      #
+_alias pac-se          pacman    '-Ss'     # search
+_alias pac-sel         pacman    '-Qs'     # search local
+alias  pac-bin='       list_files_pac -g "\/bin\/\K.+$"'
+alias  pac-files='     list_files_pac'
+alias  pac-not-installed='       pacman -Sl | grep -vFi "[installed]" | grep -i'
+alias  pac-installed='      pacman -Sl | grep -Fi  "[installed]" | grep -i'
+## expac
+alias  ex-dep='       expac -Qv -l "\n\t" "%n:\n\t%D"'
+alias  ex-last='      expac --timefmt="%Y %m %d %R" "%l -- %n" | sort | grep'
+alias  ex-opt='       expac -Qv -l "\n\t" "%n:\n\t%O"'
+alias  ex-pacdep='    expac -l "\n" "%D"'
+alias  ex-pacopt='    expac -l "\n" "%o"'
+alias  ex-space='     expac -HM "%m %n" | sort -n'           # Size of packages pacman
 ## python
 _alias py             python
 _alias pyi            ipython
@@ -133,19 +144,9 @@ alias cu='           myfzf u'
 alias clog_builder=' sbcl --eval "(ql:quickload :swank)" --eval "(asdf:load-system :clog/tools)" --eval "(clog-tools:clog-builder :port 0 :app t)"'
 alias e-code='       fzf_open "${CODING}"'
 alias e-conf='       fzf_open "${XDG_CONFIG_HOME}"'
-alias ex-dep='       expac -Qv -l "\n\t" "%n:\n\t%D"'
-alias ex-last='      expac --timefmt="%Y %m %d %R" "%l -- %n" | sort | grep'
-alias ex-opt='       expac -Qv -l "\n\t" "%n:\n\t%O"'
-alias ex-pacdep='    expac -l "\n" "%D"'
-alias ex-pacopt='    expac -l "\n" "%o"'
-alias ex-space='     expac -HM "%m %n" | sort -n'           # Size of packages pacman
 alias ifs_print='    printf "\n_%q_\n\n" "${IFS}"'
 alias ifs_reset="    IFS=$' \t\n'"
 alias o-nv='         fzf_edit'
-alias pac_all='      expac -H M "%011m\t%-20n\t%10d" $(comm -23 <(pacman -Qqen | sort) <({ pacman -Qqg xorg; expac -l "\n" "%E" base; } | sort -u)) | sort -n'
-alias pacfiles='     list_files_pac'
-alias pacnot='       pacman -Sl | grep -vFi "[installed]" | grep -i'
-alias pacool='       pacman -Sl | grep -Fi  "[installed]" | grep -i'
 alias paste-clip='   xclip -selection clipboard -o'
 alias paste-image='  xclip -selection clipboard -type -target image/png -o >'
 alias pics='         cd "${PICTURES}"'

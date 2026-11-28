@@ -24,7 +24,7 @@ bindsym --release      $mod+Escape border pixel 0
 bindsym --whole-window $mod+button8    exec $SCRIPT_screenshot --save
 bindsym --whole-window button8         exec $SCRIPT_screenshot --shot
 bindsym --whole-window button9         exec $SCRIPT_key_mouse -m "-0.5" "-0.3"
-bindsym --whole-window $mod+button9    exec screengrab
+bindsym --whole-window $mod+button9    exec flameshot gui
 # $Mb button8         $_  exec screengrab --no-win
 # this sets default border flash, will be overwritten 
 # set $B1         exec " i3-msg 'border pixel 1' " ;

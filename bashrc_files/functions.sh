@@ -36,18 +36,21 @@ open_file_from_location() {
 }
 
 list_files_pac() {
-  if yay -Qi "${1}" &>/dev/null; then
-    yay -Ql "${1}"
-  elif yay -Si "${1}" &>/dev/null; then
-    if ! pkgfile -sl "${1}"; then
+  local out
+  # shellcheck disable=SC2124 # -- Assigning an array to a string! Assign as array, or use * instead of @ to concatenate. [SC2124]
+  local package="${@:(-1)}"
+  local with_grep='[^/]*$'
+  if [[ "${1}" =~ (-g|--grep) ]] ; then
+    with_grep="${2}"
+  fi
+  if yay -Qi "${package}" &>/dev/null; then
+    out="$(yay -Ql "${package}")"
+  elif ! yay -Si "${package}" &>/dev/null ||
+    ! out="$(pkgfile -sl "${package}")"; then
       echo "Package in AUR and not installed. Can't list files." >&2
       return 1
-    fi
-  else
-    echo "Package: '${1}' not in AUR/AOR." >&2
-    return 1
   fi
-  return 0
+  grep -Pi --color=always "${with_grep}" <<< "${out}"
   #if yay -Qi "${1}"
 }
 
@@ -315,7 +318,7 @@ max_of() {
   find_one ">" "${@}"
 }
 
-shellharden_highlight() { shellharden --syntax ''; }
+shellharden_highlight() { shellharden --syntax -- ''; }
 
 # nice little function I wrote to show info for aliases/functions/files/builtins
 # one day will update to correctly call -h --help option if it exists for a function/command
