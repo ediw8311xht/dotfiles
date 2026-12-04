@@ -382,28 +382,6 @@ in_array() {
   else in_array "${1}" "${@:3}"; fi
 } #; readonly -f in_array
 
-# -------------------------------------------------- #
-# -------------------------------------------------- #
-# -------------------------------------------------- #
-addally() {
-  if type "${1}" &>/dev/null; then
-    echo "CONFLICTS WITH DEFINED COMMAND"
-    type "${1}"
-  elif whatis "${1}" &>/dev/null; then
-    echo "CONFLICTS WITH OTHER"
-    whatis "${1}"
-  else
-    # shellcheck disable=SC2086,SC2139
-    if [[ "${1,,}" =~ ^[a-z][a-z0-9_-]*$ ]]; then
-      alias ${1}="cd \"${PWD/$HOME/\$\{HOME\}}\""
-      alias ${1} >>"${HOME}/bashrc_files/personal_aliases.sh"
-    else
-      echo "invalid name"
-    fi
-  fi
-  #printf "alias %s='\''cd "%s"'\''\n'  "${1}"  >> "${HOME}/bashrc_files/personal_aliases"
-}
-
 mix_decompile() {
   mix decompile "${1}" --to expanded
 }
